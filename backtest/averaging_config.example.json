@@ -1,5 +1,5 @@
 {
-  "_comment": "Made-up example. setup.ps1 copies this file to averaging_config.json (gitignored); put your real position there. cohort: small (miners and narrative small caps) or crypto (crypto names, filtered by the BTC drawdown). Buy limits: limits (absolute prices), limits_pct (relative to the price of the day) and custom_plans, e.g. {\"two tranches\": [[500, 2.05], [500, 1.35]]}.",
+  "_comment": "Made-up example. setup.ps1 copies this file to averaging_config.json (gitignored); put your real position there. cohort: small (miners and narrative small caps) or crypto (crypto names, filtered by the BTC drawdown). Buy limits: limits (absolute prices), limits_pct (relative to the price of the day) and custom_plans, e.g. {\"two tranches\": [[500, 2.05], [500, 1.35]]}. Exit sheet: thesis_keywords filter the headlines of the ticker and of thesis_tickers (peers or drivers); thesis_search lists what to check by hand.",
   "PLUG": {
     "shares": 200,
     "cost": 1000.0,
@@ -8,6 +8,9 @@
     "usd": [500, 1000],
     "limits_pct": [-0.35, -0.50],
     "custom_plans": {},
-    "fundamentals": {"as_of": null, "shares_out": null, "cash": null}
+    "fundamentals": {"as_of": null, "shares_out": null, "cash": null},
+    "thesis_keywords": ["hydrogen", "offering", "dilution", "doe loan", "guidance"],
+    "thesis_tickers": ["BE", "FCEL"],
+    "thesis_search": ["8-K and 10-Q on EDGAR", "Form 4 of officers", "company releases on financing"]
   }
 }

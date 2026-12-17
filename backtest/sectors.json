@@ -1,0 +1,2342 @@
+{
+"AA": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"AAL": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"AAOI": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"ABCL": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"ABT": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"ACGL": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"ACI": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"ACM": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"ADM": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"ADUS": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"AEO": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"AEP": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"AES": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"AFRM": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"AG": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"AGI": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"AGNC": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"AI": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"AIG": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"AKAM": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"ALHC": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"ALLY": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"ALM": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"ALMS": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"AMCR": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"AMKR": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"AMN": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"AMRZ": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"ANDE": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"ANF": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"APA": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"APG": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"APH": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"APLD": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"APTV": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"AR": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"ARCC": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"ARKK": {
+"etf": null,
+"sector": null,
+"type": "ETF"
+},
+"ARM": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"ARQT": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"ARR": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"AS": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"ASST": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"ASTS": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"AU": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"AVAH": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"AVTR": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"AXGN": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"AXTI": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"B": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"BAC": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"BAX": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"BBWI": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"BBY": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"BEN": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"BHVN": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"BILL": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"BKD": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"BKR": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"BLFS": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"BMNR": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"BMY": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"BN": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"BOX": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"BRBR": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"BRKR": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"BROS": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"BSX": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"BTDR": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"BX": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"C": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"CAG": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"CAI": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"CARR": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"CART": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"CB": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"CCJ": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"CCL": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"CDE": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"CELH": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"CFG": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"CG": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"CHEF": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"CHWY": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"CHYM": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"CIFR": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"CL": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"CLBK": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"CLF": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"CLSK": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"CLX": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"CMCSA": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"CMG": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"CMS": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"CNC": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"CNH": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"CNP": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"CNQ": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"COIN": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"COLB": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"COLD": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"COMP": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"COP": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"CORZ": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"CPB": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"CPNG": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"CPRI": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"CPRT": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"CRBG": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"CRCL": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"CRGY": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"CRH": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"CRI": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"CRK": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"CRML": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"CRWV": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"CSCO": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"CSGP": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"CSX": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"CTSH": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"CTVA": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"CVE": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"CVNA": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"CVS": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"CXW": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"D": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"DAL": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"DAR": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"DBRG": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"DBX": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"DECK": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"DG": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"DGII": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"DHT": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"DIS": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"DKNG": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"DKS": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"DLO": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"DLTR": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"DOC": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"DOCU": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"DOW": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"DT": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"DUK": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"DVN": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"DX": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"DXCM": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"EBAY": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"EGO": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"EIX": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"EL": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"ELAN": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"ENB": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"ENPH": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"EOG": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"EPC": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"EQT": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"EQX": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"ERAS": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"ESI": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"ESTC": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"ET": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"ETSY": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"EXC": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"EXEL": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"EXK": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"EXTR": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"EZPW": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"F": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"FA": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"FAST": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"FCEL": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"FCX": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"FE": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"FEIM": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"FHN": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"FIS": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"FISV": {
+"etf": null,
+"sector": null,
+"type": "EQUITY"
+},
+"FITB": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"FLEX": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"FLG": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"FLNC": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"FLR": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"FMC": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"FNB": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"FOXA": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"FRO": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"FRSH": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"FSLY": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"FSM": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"FTI": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"GAP": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"GD": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"GEN": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"GEO": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"GFS": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"GGG": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"GIS": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"GLD": {
+"etf": null,
+"sector": null,
+"type": "ETF"
+},
+"GLPI": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"GLXY": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"GM": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"GME": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"GNW": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"GOOGL": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"GPK": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"GPRE": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"GTLB": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"GTX": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"HAL": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"HBAN": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"HBM": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"HIMS": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"HL": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"HOG": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"HOOD": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"HPE": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"HPQ": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"HR": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"HRL": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"HST": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"HUT": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"IAG": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"IBKR": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"IBN": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"IMAX": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"INGM": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"INSW": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"INTC": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"INVH": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"IONQ": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"IOT": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"IP": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"IR": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"IREN": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"IVZ": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"IWM": {
+"etf": null,
+"sector": null,
+"type": "ETF"
+},
+"JBS": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"JHX": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"JPM": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"KD": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"KDP": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"KEY": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"KGC": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"KHC": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"KIM": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"KKR": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"KMB": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"KMI": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"KMX": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"KN": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"KNSA": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"KNX": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"KO": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"KR": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"KSS": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"KTOS": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"KVUE": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"KVYO": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"LAC": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"LBRT": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"LFST": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"LKQ": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"LOAR": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"LPG": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"LULU": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"LUNR": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"LUV": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"LVS": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"LYB": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"LYFT": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"M": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"MARA": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"MAT": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"MC": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"MCHP": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"MDLZ": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"MDT": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"MET": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"MGY": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"MIR": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"MNST": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"MO": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"MOS": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"MP": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"MRNA": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"MRX": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"MSTR": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"MTCH": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"NCLH": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"NCNO": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"NDAQ": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"NEE": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"NEM": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"NESR": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"NFLX": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"NI": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"NKE": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"NLY": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"NOV": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"NOW": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"NTLA": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"NTNX": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"NU": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"NVAX": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"NVDA": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"NVST": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"NVTS": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"NWSA": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"NXE": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"O": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"OBDC": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"OGN": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"OKE": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"OKLO": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"OLN": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"ON": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"ONB": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"ONON": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"ORLY": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"OSCR": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"OTIS": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"OWL": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"OXY": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"P": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"PAAS": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"PACS": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"PATH": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"PCG": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"PEG": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"PEP": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"PFE": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"PG": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"PII": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"PINS": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"PK": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"PL": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"PLD": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"PLTR": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"PNR": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"PPL": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"PR": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"PRM": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"PRMB": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"PSKY": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"PSNL": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"PTEN": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"PUMP": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"PYPL": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"QBTS": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"QQQ": {
+"etf": null,
+"sector": null,
+"type": "ETF"
+},
+"QXO": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"RARE": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"RBLX": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"RBRK": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"RCUS": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"RDW": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"RELY": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"RF": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"RGTI": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"RIOT": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"RITM": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"RIVN": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"RKLB": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"RKT": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"ROIV": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"ROL": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"RTX": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"RVTY": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"RYN": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"S": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"SAIL": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"SARO": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"SBLK": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"SBUX": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"SCHW": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"SEDG": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"SGI": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"SGOV": {
+"etf": null,
+"sector": null,
+"type": "ETF"
+},
+"SHOP": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"SIRI": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"SLB": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"SLDE": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"SLS": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"SM": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"SMCI": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"SMH": {
+"etf": null,
+"sector": null,
+"type": "ETF"
+},
+"SMMT": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"SMTC": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"SNDX": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"SO": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"SOFI": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"SOLV": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"SPY": {
+"etf": null,
+"sector": null,
+"type": "ETF"
+},
+"SRE": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"SRPT": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"STNE": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"STWD": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"SU": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"SW": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"SWKS": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"SXT": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"SYF": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"T": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"TBBB": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"TECK": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"TEM": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"TENB": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"TEX": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"TFC": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"TFX": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"TGTX": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"TJX": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"TNET": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"TOST": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"TPR": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"TRMB": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"TRMD": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"TSCO": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"TSN": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"TTD": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"TVTX": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"U": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"UAL": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"UAMY": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"UBER": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"UEC": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"UMAC": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"UMC": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"UPS": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"UPST": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"USAR": {
+"etf": "XLB",
+"sector": "Basic Materials",
+"type": "EQUITY"
+},
+"USB": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"UUUU": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"VCYT": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"VFC": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"VG": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"VIAV": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"VICI": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"VIK": {
+"etf": "XLY",
+"sector": "Consumer Cyclical",
+"type": "EQUITY"
+},
+"VIRT": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"VLY": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"VMRK": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"VOO": {
+"etf": null,
+"sector": null,
+"type": "ETF"
+},
+"VSH": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"VST": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"VTRS": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"VZ": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"WBD": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"WERN": {
+"etf": "XLI",
+"sector": "Industrials",
+"type": "EQUITY"
+},
+"WFC": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"WMB": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"WMT": {
+"etf": "XLP",
+"sector": "Consumer Defensive",
+"type": "EQUITY"
+},
+"WRBY": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"WTTR": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"WULF": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"WY": {
+"etf": "XLRE",
+"sector": "Real Estate",
+"type": "EQUITY"
+},
+"XBI": {
+"etf": null,
+"sector": null,
+"type": "ETF"
+},
+"XEL": {
+"etf": "XLU",
+"sector": "Utilities",
+"type": "EQUITY"
+},
+"XOP": {
+"etf": null,
+"sector": null,
+"type": "ETF"
+},
+"XP": {
+"etf": "XLF",
+"sector": "Financial Services",
+"type": "EQUITY"
+},
+"XRAY": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+},
+"XYZ": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"YPF": {
+"etf": "XLE",
+"sector": "Energy",
+"type": "EQUITY"
+},
+"Z": {
+"etf": "XLC",
+"sector": "Communication Services",
+"type": "EQUITY"
+},
+"ZETA": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"ZM": {
+"etf": "XLK",
+"sector": "Technology",
+"type": "EQUITY"
+},
+"ZTS": {
+"etf": "XLV",
+"sector": "Healthcare",
+"type": "EQUITY"
+}
+}

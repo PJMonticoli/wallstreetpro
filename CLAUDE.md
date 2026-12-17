@@ -34,7 +34,7 @@ Claude's role: run the weekly check and give an unambiguous **BUY / NO BUY** ver
 ## v5 PHILOSOPHY: THE SYSTEM DOES NOT MAKE YOU WIN, IT KEEPS YOU FROM LOSING
 
 1. **The primary metric is EXECUTION, not P&L.** Approved orders that reached the broker divided by approved orders. With the measured variance, P&L over 8 weeks distinguishes nothing (it would take 1,097 trades). The execution rate is measured with n = 10. The scoreboard is in `wiki/context.md`.
-2. **No decision with the market open.** Everything is decided after the close and executed with resting orders. In one real case, deliberating for three hours with the market open raised the risk per share by 33%.
+2. **The analysis runs at any hour; the decision is taken on the closed bar.** With the session open, the output says PROVISIONAL: a v5 signal only exists on the close and the `MKT`/`OPG` order is for the next session, so confirming on the close before placing it costs nothing. In one real case, deliberating for three hours with the market open raised the risk per share by 33%.
 3. **Fewer rules, not more.** Every bad result used to add a veto (D8, D9 and D10 each came out of a single case) and none was ever removed. That is how the system reached 10 guardrails that produced 1 approval a week on a ONE-position account, and the one that got through was the most extended of the group.
 4. **NEVER average down (C8).** Your own average price is not an input to a buy. It is the one rule that real losses prove beyond discussion.
 5. **One position at a time.** Cash account, T+1. The "book of up to 3 resting orders" was fiction and was deleted.
@@ -50,6 +50,8 @@ TradingView MCP: tools named `mcp__tradingview__*`, served by the third-party `t
 - It exposes in the data window: **`ADR20 %`**, `RSI`, `MACD hist`, `Vol ratio med x`, `Dist EMA50 %`, `EMA21 val`, `EMA50 val`, `EMA200 val`.
 - **ADR20 is NEVER computed by hand.** It comes from the `ADR` column of `watchlist_screener.md` or from the `ADR20 %` field of the indicator. `data_get_ohlcv` is used only for the 10-session high.
 - **Validate the crosshair before using the data window.** `data_get_study_values` follows the cursor. Mandatory check: `EMA50 val` consistent with `quote_get`. Also, `chart_set_symbol` does not change the symbol `quote_get` reports until the chart is ready: it has returned the previous ticker's quote labelled as the new one.
+- **Sources, from most to least reliable:** official (Fed, BLS, BEA, FRED, SEC EDGAR) > company releases and filings > data providers (TradingView, yfinance: free, unofficial, sometimes wrong) > recognized news agencies > forums. Reddit, StockTwits or X are never data: at most a euphoria gauge, and labelled as such. Every figure carries its source and date.
+- **Keys:** `FRED_API_KEY` (optional: without it the public FRED download is used) and `SEC_USER_AGENT` (name and email, required by the SEC; without it EDGAR is skipped). They live in environment variables or in `~/.wallstreetpro-secrets/.env` (or the file named by `WSP_ENV_FILE`), never in the repo. The User-Agent is the operator's: never invent one.
 
 ---
 
@@ -57,7 +59,7 @@ TradingView MCP: tools named `mcp__tradingview__*`, served by the third-party `t
 
 **Monday after the New York close (16:00 ET).** Nothing else.
 
-- No Thursday review. No daily check. Never with the market open.
+- No Thursday review. No daily check. An intraday run is PROVISIONAL: a BUY is confirmed on the close before the order is placed.
 - Between Monday and Monday **there is nothing to decide**: one possible order, a GTC stop at the fill and a fixed exit date 20 sessions out.
 
 ---
@@ -68,7 +70,10 @@ TradingView MCP: tools named `mcp__tradingview__*`, served by the third-party `t
 |:---|:---|
 | `wiki/context.md` | **Volatile data: capital, 1R, open position, resting orders, dates. Loaded every session (imported below).** Gitignored; created from `wiki/context.example.md` |
 | `wiki/index.md`, `wiki/log.md`, `wiki/*.md` | The rest of the wiki: one line per page, the dated history (Grep only) and one page per position or study. See the WIKI section and `docs/llm-wiki.md` |
-| `backtest/averaging_check.py` | Pre-registered check for the one rule people want to break: averaging down a loser. Config in `backtest/averaging_config.json` |
+| `backtest/averaging_check.py` | Pre-registered check for the one rule people want to break: averaging down a loser. Config in `backtest/averaging_config.json`. Ends with an exit sheet (red flags, thesis headlines, macro) |
+| `macro/macro_brief.py`, `macro/calendar.json` | Macro layer: FRED series, SPY regime and the official calendar (FOMC, CPI, jobs, PCE, GDP, holidays), each date with its URL and verification date |
+| `fundamentals/red_flags.py` | Red-flag sheet by ticker and horizon (yfinance and SEC EDGAR), with a source on every line |
+| `docs/macro-fundamentals.md` | Why each new datum is there, the literature behind it, and the backtest that kept every macro filter as information |
 | `trading_system.md` | Full v5 rules. §0.2 changelog, §2.3 entry, §2.4 guardrails, §2.6 exit, §BT, §MET |
 | `daily_brief.md` | Script of the weekly check, runnable end to end. The name is historical: the check was daily until v4.1 |
 | `docs/backtest-findings.md` | **The audit that produced v5. The source of every number in this file** |
@@ -158,7 +163,8 @@ All four YES = **BUY**, and the order is placed TODAY. Any NO = **NO BUY**.
 - **Rejecting a trade because the stop is wide.** The stop is fixed at 1.5x ADR and is not up for a vote.
 - **Ranking by "clean air" or by distance to the 6-month high.** It selects the negative-expectancy subset.
 - **Giving a WAIT verdict.** It does not exist: BUY or NO BUY.
-- Running the analysis with the market open. Running the check every day. Doing a Thursday review.
+- Deciding or placing an order on an intraday run without confirming it on the close. Running the check every day. Doing a Thursday review.
+- Treating a macro datum, a fundamental flag or a headline as a veto: it is information until a backtest with a pre-written criterion says otherwise.
 - Computing ADR20 by hand.
 - Using the data window without validating the crosshair against `quote_get`.
 - Moving the stop down. Averaging down (C8). Buying within about 5 days of earnings.
@@ -176,10 +182,11 @@ All four YES = **BUY**, and the order is placed TODAY. Any NO = **NO BUY**.
 | What the operator types | What Claude does |
 |:---|:---|
 | "Read daily_brief.md and run it end to end" | The full weekly check (Monday after the close) |
-| "Analyze [TICKER]" | Pre-filter, did it close above the 10-session high, 5 guardrails, order, stop and date |
+| "Analyze [TICKER] short \| medium \| long" | No horizon = short. Macro layer + `python fundamentals/red_flags.py TICKER --horizon X` + news of the last 7 to 14 days with the source priority; for short, also the full v5 check (pre-filter, signal, 5 guardrails, order, stop and date). Layers, verdict and format: `trading_system.md` §HZ |
+| "Macro brief" | Only the macro layer: `python macro/macro_brief.py`. If `macro/calendar.json` was verified more than a month ago, re-check the dates on the official URLs first |
 | "How is [TICKER] doing?" | Price against the fill, distance to the stop, day n of 20 |
 | "Can I buy today?" | SPY regime and available trading cash |
-| "Averaging check [TICKER]" | After the close: update `backtest/averaging_config.json` if the position or its orders changed, run `backtest/averaging_check.py TICKER`, check issuance, financing and news by hand, report the verdict, the floor estimate, the technicals and the exit table, then ingest it |
+| "Averaging check [TICKER]" | After the close: update `backtest/averaging_config.json` if the position or its orders changed, run `backtest/averaging_check.py TICKER`, check issuance, financing and news by hand, report the verdict, the floor estimate, the technicals, the exit table and the exit sheet, then ingest it |
 | "Lint the wiki" | `python wiki/lint.py`, then a manual pass for contradictions (see WIKI) |
 
 ---

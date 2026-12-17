@@ -79,6 +79,13 @@ BASE = dict(
     # Cost of 3 executions, in R: $0.35 minimum commission per execution over a
     # reference 1R of about $16. A trade pays cost_r * legs / 3.
     cost_r=0.066,
+    # == macro and sector filters (measured in backtest/macro_filters.py; none passed, see
+    #    docs/macro-fundamentals.md). Off by default: they are information, not rules. ==
+    vix_max=None,                       # skip when the VIX closed above this on the signal day
+    credit_max=None,                    # skip when the credit spread of the previous session is above this
+    event_skip=None,                    # skip when FOMC or CPI falls within N sessions after the entry
+    event_kinds=("FOMC", "CPI"),
+    sector_rs=None,                     # 63 or 126: require the sector ETF to beat SPY over that window
 )
 
 # ETFs listed in the universe file. They are loaded (SPY drives the regime filter
@@ -124,7 +131,34 @@ def prepare(df):
 # ============================================================================
 # 3. SIGNALS
 # ============================================================================
-def signals(data, cfg):
+def macro_ok(ctx, cfg, sym, D, i):
+    """Filters that only use data known at the signal close (i) or scheduled dates. ctx comes from
+    backtest/macro_filters.py: dates are ints (YYYYMMDD), events sorted arrays of the same ints."""
+    dt = int(D["d"][i])
+    if cfg["vix_max"] is not None and ctx["vix"].get(dt, 0.0) > cfg["vix_max"]:
+        return False
+    if cfg["credit_max"] is not None and ctx["credit"].get(dt, 0.0) > cfg["credit_max"]:
+        return False
+    if cfg["event_skip"]:
+        n, j = len(D["d"]), i + 1
+        last = int(D["d"][min(j + cfg["event_skip"], n - 1)])
+        for kind in cfg["event_kinds"]:
+            # The FOMC statement comes out at 2 pm ET, after an entry at the open, so the entry day counts.
+            # CPI comes out at 8:30 am ET, before the open, so the entry already knows it.
+            lo = dt if kind == "FOMC" else int(D["d"][min(j, n - 1)])
+            ev = ctx["events"][kind]
+            k = np.searchsorted(ev, lo, side="right")
+            if k < len(ev) and ev[k] <= last:
+                return False
+    if cfg["sector_rs"]:
+        etf = ctx["sector"].get(sym)
+        rs = ctx["rs"].get((etf, cfg["sector_rs"]), {}).get(dt) if etf else None
+        if rs is not None and rs <= 0:
+            return False
+    return True
+
+
+def signals(data, cfg, ctx=None):
     out = []
     for sym, D in data.items():
         if sym in ETFS:
@@ -151,6 +185,8 @@ def signals(data, cfg):
         ok[:250] = False          # warm-up for EMA200 and ADR20
         ok[max(n - 1, 0):] = False  # the last bar has no next session to fill on
         for i in np.flatnonzero(ok):
+            if ctx is not None and not macro_ok(ctx, cfg, sym, D, i):
+                continue
             pivot = D["hh10"][i]
             if cfg["pattern"] == "A":
                 green = 0

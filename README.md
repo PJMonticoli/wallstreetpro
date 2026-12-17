@@ -36,6 +36,8 @@ The part I would point a reviewer to is the backtest. After several versions of 
 - **The screener** (`screener.ps1`) queries TradingView's public scanner API and writes about 30 candidates that pass the universe filters: price, liquidity, volatility, uptrend, earnings distance.
 - **The Pine indicator** (`wallstreetpro_v3_unified.pine`) computes ADR20, the EMAs and the distance to EMA50 in one place, so those numbers are never worked out by hand.
 - **The backtest** (`backtest/`) replays the rules bar by bar and reports expectancy in R, alpha against SPY and the cost of each rule.
+- **The macro layer** (`macro/macro_brief.py`) reads FRED (VIX, Treasury yields and the curve, the high yield spread, CPI, payrolls, unemployment with the Sahm rule, the Fed target) and an official event calendar, and prints one screen.
+- **The red-flag sheet** (`fundamentals/red_flags.py`) checks a ticker for dilution, cash burn and runway, going concern, issuance filings, insider purchases, earnings dates, estimate revisions and relative strength, with a source on every line.
 
 ## Requirements
 
@@ -44,7 +46,7 @@ The part I would point a reviewer to is the backtest. After several versions of 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code/setup), installed and logged in.
 - [Node.js](https://nodejs.org/) 18 or later, for the MCP server.
 - [Git](https://git-scm.com/download/win).
-- [Python](https://www.python.org/downloads/) 3.10 or later, only for the backtest. Tested on 3.13.
+- [Python](https://www.python.org/downloads/) 3.10 or later, for the backtest, the macro layer and the red-flag sheet. Tested on 3.13.
 
 The MCP server is not included in this repo. It is someone else's project under its own license, and the setup script clones it from its source. Read its disclaimer before using it: it drives TradingView Desktop through the Chrome DevTools Protocol, and staying within TradingView's terms of use is on you.
 
@@ -79,7 +81,7 @@ Run `WALLSTREETPRO_START.bat`. It closes any open TradingView window, restarts i
 
 Claude then checks the market regime on SPY, reads your state file, looks for a name that closed above its 10-session high, runs the five guardrails and prints a short report. If the verdict is BUY, the report includes the exact order to enter at your broker. You place it. Claude never does.
 
-Other prompts that work inside that session: `Analyze <TICKER>`, `How is <TICKER> doing?`, `Can I buy today?`.
+Other prompts that work inside that session: `Analyze <TICKER> short|medium|long`, `Macro brief`, `How is <TICKER> doing?`, `Can I buy today?`.
 
 The screener's sizing columns default to the example capital. To use your own numbers, set `WSP_CAPITAL` and `WSP_CASH` in your environment, or run `screener.ps1 -Capital 25000 -CashAvail 8000`.
 
@@ -104,6 +106,23 @@ It finds every past episode, in a universe of similar names, that was in the sam
 The verdict follows a criterion written into the code before the first run. A plan is opportune only if, in every cohort with at least 30 episodes, it beats a fair bet (buy price divided by the new breakeven) by 5 points, beats the index fund after a 10% bankruptcy haircut, and helps more often than it hurts. The position and the plans to test go in `backtest/averaging_config.json`; the example is made up.
 
 Two limits are printed with every result: the cohorts contain only survivors, and overlapping episodes make the effective sample smaller than the count.
+
+It ends with an exit sheet: the long-horizon red flags of the ticker, the headlines of the last three weeks that match the thesis keywords in the config, and the macro layer. The sheet is information and never enters the verdict; `--no-sheet` skips it.
+
+## Macro, red flags and analysis by horizon
+
+The weekly check is purely technical. On top of it, an analysis can now be asked for a horizon: `Analyze <TICKER> short` (1 to 4 weeks, the full v5 check plus macro, events, earnings and recent news), `medium` (1 to 3 months, plus relative strength, estimate revisions and analyst changes) or `long` (3 to 6 months or more, plus balance sheet, free cash flow, margins, valuation against its own history, dilution, runway and going concern). The layers are run by two scripts:
+
+```powershell
+backtest\.venv\Scripts\python.exe macro\macro_brief.py --days 30
+backtest\.venv\Scripts\python.exe fundamentals\red_flags.py MSFT --horizon long
+```
+
+Both read keys from environment variables or from `%USERPROFILE%\.wallstreetpro-secrets\.env` (or the file named by `WSP_ENV_FILE`), never from the repo. `FRED_API_KEY` is optional: without it the scripts use FRED's public CSV download. `SEC_USER_AGENT` is your name and email, which the SEC requires for EDGAR; without it the sheet skips EDGAR and says what to check by hand. `macro/calendar.json` holds the scheduled FOMC, CPI, jobs, PCE and GDP releases and the NYSE holidays, each with the official URL it was read from and the date it was verified; re-check it once a month.
+
+Everything these layers print is information, not a rule. Each macro filter that sounds sensible was measured as a v5 filter with a pass criterion written before the run (`backtest/macro_filters.py`): a VIX cap, a credit spread cap, skipping entries near FOMC or CPI, and requiring sector strength. None passed, and the VIX cap and the CPI skip made the system worse. The literature behind each datum, the results and the limits are in [docs/macro-fundamentals.md](docs/macro-fundamentals.md).
+
+The same pass adds one rule that needs no backtest to justify: every new buy, in any horizon, carries a GTC stop at 1.5x ADR20 and a maximum dollar loss written down before the order (`trading_system.md` §2.4).
 
 ## Running the backtest
 
@@ -184,8 +203,11 @@ The full write-up, with the method, the limitations and the declared biases, is 
 | `screener.ps1` | The universe screener |
 | `setup.ps1`, `SETUP.bat` | One-time setup |
 | `WALLSTREETPRO_START.bat` | Weekly launcher |
-| `backtest/` | Python engine, the original JavaScript engine, the universe file, and the averaging check with its example config |
+| `backtest/` | Python engine, the original JavaScript engine, the universe file, the averaging check with its example config, and the macro filter study (`macro_filters.py`, `sectors.py`, `sectors.json`) |
+| `macro/` | The macro brief, the official event calendar and the past event dates used by the backtest |
+| `fundamentals/` | The red-flag sheet |
 | `docs/backtest-findings.md` | The audit behind v5 |
+| `docs/macro-fundamentals.md` | The macro and fundamental layers: evidence, the filter study and its limits |
 | `docs/llm-wiki.md` | How the wiki works and where its ideas come from |
 | `.claude/settings.json` | Pre-approves the TradingView MCP tools and file reads, so the check runs without a permission prompt per call |
 
@@ -197,6 +219,7 @@ The full write-up, with the method, the limitations and the declared biases, is 
 - **The screener still prints two things from before v5:** a first ranking by closeness to the 6-month high, and a `Pat` hint column. v5 uses the universe, the `ADR` column and the `Coil` ranking. The script header documents each decision.
 - **The backtest has optimistic biases:** survivorship in the universe, a universe chosen with current data, and no earnings filter. The system fails with those in its favor.
 - **The signal is not automated.** "Closed above the 10-session high" is checked by Claude on the bars of each candidate, not by the screener.
+- **The fundamentals come from yfinance,** which is free and unofficial: some fields are wrong or stale (a foreign semiannual filer has no quarterly data and often no earnings date). The sheet prints the source and date of every figure so they can be checked. The ICE high yield spread on FRED only covers the last three years, so the backtest uses Moody's Baa minus the 10-year yield instead.
 - This is a cleaned-up publication of a private project. State files, trade history and broker data are not here, and the Git history starts at this release.
 
 ## Author and license

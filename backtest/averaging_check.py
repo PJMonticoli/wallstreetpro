@@ -1,15 +1,16 @@
 """Should I average down this losing position? A periodic check with a criterion written before the first run.
 
 Run it after the close:
-    backtest\\.venv\\Scripts\\python.exe backtest\\averaging_check.py TICKER [--price 3.10] [--refresh]
+    backtest\\.venv\\Scripts\\python.exe backtest\\averaging_check.py TICKER [--price 3.10] [--refresh] [--no-sheet]
 
 The position, its resting sell orders and the plans to test live in backtest/averaging_config.json, created by
 setup.ps1 from averaging_config.example.json. The cohort is every past episode, across a universe of similar
 names, that was in the same state as the position today (far below its EMA50, deep under its 252-day high, in a
 Death Cross). Each buy plan is replayed on every episode and compared with doing nothing and with putting the
-same money in a broad index fund.
+same money in a broad index fund. It ends with an exit sheet (fundamental red flags, thesis headlines and the
+macro layer), which is information and never part of the criterion.
 """
-import argparse, json, os, pickle, time, warnings
+import argparse, json, os, pickle, sys, time, warnings
 from datetime import date
 import numpy as np, pandas as pd, yfinance as yf
 warnings.filterwarnings("ignore")
@@ -231,11 +232,69 @@ def tech_tests(eps, log):
             f" | +50% before -30%: {np.mean(race):.0%}")
 
 
+def exit_sheet(tk, cfg, log):
+    """Exit sheet: red flags (long horizon), thesis headlines and the macro layer."""
+    root = os.path.dirname(HERE)
+    for sub in ("fundamentals", "macro"):
+        sys.path.insert(0, os.path.join(root, sub))
+    import red_flags, macro_brief
+    env = macro_brief.load_env()
+    log("\n## Exit sheet (information: not part of criterion A/B/C)")
+    try:
+        sh = red_flags.collect(tk, "long", env)
+        for line in red_flags.render(sh):
+            if not line.strip().startswith(("Headline", "Rel. strength", "Valuation", "Margins", "Company")):
+                log("  " + line)
+    except Exception as e:
+        log(f"  red_flags failed: {str(e)[:100]}")
+    kws = [k.lower() for k in cfg.get("thesis_keywords", [])]
+    log(f"  Thesis headlines, 21 days (yfinance: a provider, not a primary source; keywords {', '.join(kws) or 'none'}):")
+    try:
+        own = red_flags.name_terms(tk, yf.Ticker(tk).info.get("shortName"))
+    except Exception:
+        own = red_flags.name_terms(tk, None)
+    seen, titles = 0, set()
+    for sym in [tk] + cfg.get("thesis_tickers", []):
+        try:
+            items = yf.Ticker(sym).news or []
+        except Exception:
+            items = []
+        for it in items:
+            c = it.get("content", it)
+            title = " ".join((c.get("title") or "").split())
+            d = (c.get("pubDate") or "")[:10]
+            if title in titles or seen >= 14:
+                continue
+            hit = any(k in title.lower() for k in kws)
+            tags = [x.get("symbol") for x in ((c.get("finance") or {}).get("stockTickers") or [])]
+            about = any(r.search(title) for r in own) or tags[:1] == [tk]
+            if d and pd.Timestamp(d) >= pd.Timestamp(date.today()) - pd.Timedelta(days=21) and (hit or (sym == tk and about)):
+                titles.add(title)
+                mark = "THESIS " if hit else ""
+                log(f"    {d} {mark}{title[:120]} ({(c.get('provider') or {}).get('displayName', '?')})")
+                seen += 1
+    if not seen:
+        log("    no headlines")
+    log("  Also search by hand, with the source priority (official > company > data provider > news agency > forums): "
+        + ", ".join(cfg.get("thesis_search", [])))
+    try:
+        rows, flags, errors = macro_brief.collect(env.get("FRED_API_KEY"))
+        for lab, val, read in rows:
+            log(f"  {lab:13} {val} -> {read}")
+        for icon, txt, src in flags:
+            log(f"  {icon} {txt} [{src}]")
+        cal, ev = macro_brief.upcoming(30)
+        log("  Events, 30 days: " + " | ".join(f"{d:%d-%b} {e['type']}" for d, e in ev if e["type"] != "HOLIDAY"))
+    except Exception as e:
+        log(f"  macro failed: {str(e)[:100]}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ticker")
     ap.add_argument("--price", type=float, help="price to evaluate instead of the last close (what-if)")
     ap.add_argument("--refresh", action="store_true", help="download the cohort again even if the cache is fresh")
+    ap.add_argument("--no-sheet", action="store_true", help="skip the exit sheet")
     a = ap.parse_args()
     tk = a.ticker.upper()
     cfg_path = os.path.join(HERE, "averaging_config.json")
@@ -355,6 +414,9 @@ def main():
         log(f"  flag: {f}")
     log("  Survivors only: names that went bankrupt or were delisted are missing, and they weigh more the deeper the drop.")
     log("  Before any buy, check by hand: new share issuance or ATM program, financing, going concern, today's news.")
+    log("  Any buy, averaging included, gets a GTC stop at 1.5x ADR20 from the fill and a maximum dollar loss written before buying (trading_system.md 2.4).")
+    if not a.no_sheet:
+        exit_sheet(tk, cfg, log)
     out_dir = os.path.join(HERE, "averaging_check_out")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, f"{date.today():%Y%m%d}_{tk}{f'_p{a.price:g}' if a.price else ''}.txt"), "w", encoding="utf-8") as f:
@@ -362,4 +424,5 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     main()

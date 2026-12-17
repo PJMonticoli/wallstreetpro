@@ -210,6 +210,7 @@ For any BUY, these five:
    - **No 8% absolute cap. No 0.5x floor. No veto for width.** The sweep in §BT showed that wider stops give **better** expectancy.
    - **It is NEVER moved.** Not down, and not up either (§2.6: the breakeven stop was deleted).
    - 1R = the distance from fill to stop, in dollars.
+   - **It applies to EVERY new buy**, in any horizon, and to any averaging the operator ever decides as an exception to C8. Before buying, two numbers are written down: the **GTC stop at 1.5x ADR20 from the fill**, placed the same day, and the **maximum dollar loss** = shares x (fill - stop), plus 0.5x ADR of margin for a gap. If that loss is not acceptable, buy fewer shares: never widen or drop the stop. On an averaging buy, the stop covers the whole position. On a very volatile name the stop fires often on ordinary noise; that is the price of the rule, accepted on purpose, because the alternative is the open-ended loss that the rule exists to prevent.
    - Exception D3: for an ETF with an ADR below 2%, the minimum is 2.0x ADR or the 5-10 session swing low, whichever is farther (§2.8).
 3. **No earnings within the next 5 days or so** (stocks). ETFs have none.
 4. **Not extended: dist EMA50 at most 15%.** Cheap to check, and the 10-15% bucket was the worst of the three in almost every configuration of the sweep.
@@ -349,6 +350,38 @@ With no open trade, trading capital sits in a **0-3 month Treasury bill ETF**: s
 
 ---
 
+## §HZ Analysis by horizon
+
+Command: **"Analyze TICKER short | medium | long"**. No horizon = short. Why each layer is there, with sources: `docs/macro-fundamentals.md`.
+
+| Horizon | Layers | Verdict |
+|:---|:---|:---|
+| **Short** (1 to 4 weeks) | Macro (`macro/macro_brief.py`) + the full v5 check (§2.2 to §2.6) + macro events within 20 sessions + next earnings + news and filings of the last 7 to 14 days (`fundamentals/red_flags.py --horizon short`) | **BUY / NO BUY**: v5 is the only measured part |
+| **Medium** (1 to 3 months) | The above + relative strength against SPY and the sector ETF over 3 and 6 months + last earnings surprise + EPS revisions and recommendation changes (`--horizon medium`) | **FOR / AGAINST / NO EDGE**, labelled "a read, no measured rule" |
+| **Long** (3 to 6 months or more) | The above + debt against cash, free cash flow of the last 4 quarters, margins and their trend, valuation against its own history, annual dilution, runway and going concern (`--horizon long`) | same as medium |
+
+- Every new datum is **information, not a veto**. It becomes a rule only through a backtest whose pass conditions are written in the code before it runs (§BT). The macro filters measured so far all failed: `backtest/macro_filters.py`.
+- Red flags go on top, always visible, each with its source and date.
+- Any buy, in any horizon, carries the stop and the maximum loss of §2.4 #2.
+- News: searched at analysis time with the source priority of `CLAUDE.md`. Every headline carries its source, date and level; forums only as a gauge, labelled. Anything not verified is marked as a hypothesis.
+- The restrictions of §1.3 still apply (no penny stocks under $5, no pre-revenue names).
+
+Output, at most 15 lines, verdict first:
+
+```
+=== <TICKER> · <horizon> · <date time> · <close | INTRADAY, provisional> ===
+VERDICT    <BUY/NO BUY | FOR/AGAINST/NO EDGE> · <main reason in one line>
+RED        <every red flag with source and date | none>
+MACRO      <SPY regime> · VIX <x> · HY <x> · Fed <x> · next event <type, date>
+TECHNICAL  <v5 signal yes/no · dist EMA50 · ADR20 · stop at 1.5x ADR>
+COMPANY    <earnings in n sessions · 1-year dilution · cash/debt · runway>      (medium and long)
+ANALYSTS   <90-day EPS revisions · recommendation changes>                      (medium and long)
+NEWS       <1 to 3 headlines: date, source, level>
+ORDER      <if buying: entry · GTC stop · maximum loss in $ · exit date>
+```
+
+---
+
 ## §EC Legacy positions: re-buy only as a new trade (C8)
 
 Positions bought before the system existed, usually underwater, hold capital that does not work.
@@ -361,6 +394,8 @@ Positions bought before the system existed, usually underwater, hold capital tha
 > Golden rule: **if the ticker is not a BUY for fresh capital, it is not a BUY.** Holding an old position in the red is NOT a reason to buy more. It is exactly the trap to avoid.
 
 **Review them once a quarter with ONE question:** "Would I buy this position TODAY, at this price and with this chart, with fresh capital?" If the answer is no, sell a tranche on the next day of strength instead of waiting for a far-away limit order, and write down the opportunity cost of the capital that stays tied up. Set a deadline in `wiki/context.md` to resolve each one.
+
+**Exit rule for legacy positions.** Each one has, in writing, a sell by price (a resting GTC order) and a date: whatever is left on that date is sold at market, without a new review. The price may be adjusted as the market moves, but only at a fixed checkpoint (the monthly averaging check or a price alert) and only for a reason about the company or its driver, never for a chart pattern or the average price. A sell order is always resting at the broker.
 
 ---
 

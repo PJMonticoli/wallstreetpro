@@ -1,4 +1,5 @@
-# Backtest only (backtest/backtest_wsp.py). The rest of the system needs no Python.
+# Backtest, averaging check, macro layer and red-flag sheet. The weekly check itself needs no Python.
 yfinance>=0.2.50
 pandas>=2.0
 numpy>=1.26
+requests>=2.31

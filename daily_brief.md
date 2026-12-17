@@ -21,7 +21,7 @@ v5 measures +0.073R with alpha +0.003R. It is NOT a source of return. It is an E
 
 - **No Thursday review.**
 - **No daily check.**
-- **Never with the market open.** In one real case the analysis ran mid-session, the decision was made three hours later, and the 1R per share had grown by 33% in the meantime.
+- **It may run at any hour; the decision is taken on the close.** With the session open the output says PROVISIONAL and a BUY is confirmed on the close before the order is placed, which is a `MKT`/`OPG` order for the next session anyway. In one real case the analysis ran mid-session, the decision was made three hours later, and the 1R per share had grown by 33% in the meantime.
 
 **Why there is nothing to do between Monday and Monday:** one possible order, a GTC stop placed at the fill and a fixed exit date. No book to requote, no partial to watch, no moving average to look at.
 
@@ -128,14 +128,19 @@ Nothing else. **The stop is never moved: not down, not to breakeven, not to a tr
 
 **On closing (by stop or by date):** add the row to `trade_log.md` with MAE and MFE in R, realized R, commission and process violations. **Then recompute the expectancy against the kill criterion (§MET): at 20 closed trades, if it is negative, the trading capital is closed and everything goes to a broad index ETF.**
 
-**Legacy positions (if `wiki/context.md` lists any):** price and distance to their resting sell orders. **Averaging is PROHIBITED (C8).** A re-buy is only possible as a new trade that passes v5 in full, ignoring the average price and the existing shares (§EC).
+**Legacy positions (if `wiki/context.md` lists any):** price, distance to their resting sell orders and to their market-sale date (§EC). **Averaging is PROHIBITED (C8).** A re-buy is only possible as a new trade that passes v5 in full, ignoring the average price and the existing shares (§EC).
 
 ---
 
-## STEP 6: CALENDAR OF THE WEEK
+## STEP 6: MACRO LAYER
 
-| Day | Event (FOMC, CPI, NFP, holiday, earnings) | Action |
-|:---|:---|:---|
+`python macro/macro_brief.py --days 30`
+
+It reads from FRED the VIX, the 2 and 10-year Treasury yields and their spread, the high yield spread, CPI and core CPI, payrolls, unemployment with the Sahm rule and the Fed target range; it adds the SPY regime and `macro/calendar.json` (FOMC, CPI, jobs, PCE, GDP and holidays, each with its official URL and the date it was verified).
+
+- It is **information, not a veto.** The only macro filter that is a rule is still the SPY regime (Step 1). VIX, credit, events and sector strength were measured as v5 filters and none passed the criterion written before the run (`backtest/macro_filters.py`, `docs/macro-fundamentals.md`).
+- An event inside the 20 sessions of a trade goes on the sheet as context, next to the name's earnings (which are a guardrail, number 3).
+- If `calendar.json` was verified more than a month ago, re-check it on the official URLs and update it before using it.
 
 No events: "Clean week."
 
@@ -150,8 +155,11 @@ No events: "Clean week."
 ```
 === WSP v5 <date> <time ET> ===
 REGIME   GREEN/RED SPY <price> (EMA50 <x> / EMA200 <y>)
+MACRO    VIX <x> · HY <x> · Fed <x> · <n> flags · next event <type, date>
 ACTION   <"NOTHING" | "PLACE: <TICKER> MKT/OPG <n> sh" | "AT THE FILL: GTC stop $Y + sell on <date>">
 ```
+
+If the run is intraday, the first line ends in `PROVISIONAL`.
 
 **If ACTION = NOTHING, stop here. Two more lines at most:**
 
@@ -171,6 +179,26 @@ AGAINST  <the one real objection, one line. If there are two, it is a NO BUY.>
 ```
 
 **What does NOT go in the report:** the list of discards with reasons (one aggregate line), a justification paragraph per candidate, a P&L snapshot (that is state, not news), tables with more than 5 columns.
+
+---
+
+## MACRO BRIEF (command "Macro brief")
+
+Only the macro layer, daily or weekly as the operator asks:
+
+```
+python macro/macro_brief.py --days 30 [--save]
+```
+
+One screen: SPY regime, one line per series with level, recent change and read, the flags (information, not a veto), the events in the window and the last Fed decision with its URL. Without `FRED_API_KEY` it uses the public FRED download. Answer with that screen and at most two lines of your own read.
+
+## ANALYSIS BY HORIZON (command "Analyze TICKER short | medium | long")
+
+1. Macro layer: `python macro/macro_brief.py --days 30` (short), 90 (medium) or 180 (long).
+2. Sheet: `python fundamentals/red_flags.py TICKER --horizon <h>`.
+3. News: a web search over 7 to 14 days (short) or 45 (medium and long), with the source priority of `CLAUDE.md`. Every headline with source, date and level.
+4. Short: also Steps 1 to 3 of this brief on the name (pre-filter, signal, 5 guardrails, trade sheet).
+5. Output in the format of `trading_system.md` §HZ: verdict first, red flags visible.
 
 ---
 

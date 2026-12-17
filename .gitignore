@@ -24,6 +24,7 @@ backtest/*.log
 backtest/*.err
 backtest/.cache/
 backtest/.venv/
+macro/out/
 __pycache__/
 *.pyc
 
