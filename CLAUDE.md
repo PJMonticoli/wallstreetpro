@@ -1,33 +1,17 @@
-# CLAUDE.md: WallStreetPro v5 "Fewer rules, measured"
+# WallStreetPro v5: a personal trading analysis system
 
-Trading analysis system. Rules last changed on 4 September 2026.
-
-**What happened on that date:** the backtest that §BT had been asking for was finally run. 5,533 simulated trades, 2015 to 2026, 446 tickers, commissions and slippage modelled from real fills. Report: `docs/backtest-findings.md`. Code: `backtest/backtest_wsp.py`.
-
-v4.5 failed all FOUR pass conditions, which were written inside the code before running it:
-expectancy -0.096R (needed > +0.15R), t -4.47 (needed > 2), alpha -0.139R (needed > +0.10R), 3 of 12 years positive (needed 8 of 12).
-
-**The central finding is not that it loses.** Across the 12 configurations of stop and holding period that were tested, ALPHA against SPY ranges from -0.023R to +0.018R: all indistinguishable from zero. And the control (buy any screener name at the open, with NO pattern and NO guardrails) returns +0.216R, BETTER than the full system. The system selected nothing: it took beta, loaded it with costs and degraded it with its exits. An index ETF delivers that same beta with none of it.
-
-**Changes v4.5 to v5** (one line each, detail in `trading_system.md` §0.2):
-
-- **E1 Entry:** `MKT` order with `TIF = OPG` at the next open. The buy-stop is DELETED (it cost 0.085R and filled at the 64th percentile of the day's range; the order at the open fills at the 53rd).
-- **E2 Pattern A (pullback) DELETED:** alpha -0.062R over 27,213 signals. One pattern is left, the breakout.
-- **E3 Exit:** only a GTC STOP plus a sale on a fixed date, 20 sessions out. DELETED: the time-based partial (0.137R), the breakeven stop (0.025R) and the 2.5x ADR trailing stop (0.088R). Together they destroyed 0.250R per trade.
-- **E4 Guardrails from 10 to 5.** DELETED: R/R to the first ceiling, D8, all of D9, the stop-width veto, the volume filter and anti-chase (D4).
-- **E5 Stop FIXED at 1.5x ADR20.** No 8% cap, no 0.5x floor, no veto for width.
-
-**KEPT, because the audit measured it as useful or correct:** the screener and the universe (D10), the SPY > EMA50 > EMA200 regime (the only filter that adds anything), dist EMA50 <= 15%, no earnings within 5 days, C8 never average down (sacred), the ban on leveraged and inverse products, D3 (ETF with ADR < 2% gets a stop of at least 2x ADR), and all the arithmetic of ADR, EMAs, pivots and capital.
-
-**The honest part about v5:** it measures +0.073R with alpha +0.003R, under 1R a year at one position at a time. IT IS NOT A SOURCE OF RETURN. It is run as an EXECUTION TEST with a kill criterion at 20 trades, and because a zero-alpha system is still worth having if it prevents impulse buying.
+v5 measures +0.073R per trade with alpha +0.003R, under 1R a year at one position at a time: it is not a source of
+return. It is run as an execution test with a kill criterion at 20 trades (`trading_system.md` §MET), and because it
+helps prevent impulse buying. The backtest and the reason for each rule: `docs/backtest-findings.md` and
+`trading_system.md` §0.2. Code: `backtest/backtest_wsp.py`.
 
 ---
 
-## TYPE OF PROJECT: READ FIRST
+## TYPE OF PROJECT
 
 This is NOT a software project. It is a personal trading analysis system.
 
-Claude's role: run the weekly check and give an unambiguous **BUY / NO BUY** verdict, with a concrete entry, stop and exit date. The operator places EVERY trade by hand at their broker. Claude NEVER executes trades and never accesses accounts.
+Claude's role: answer the trigger commands with a clear verdict. The weekly check and short-horizon analyses give **BUY / NO BUY**, with a concrete entry, stop and exit date for a BUY; medium and long horizons give FOR / AGAINST / NO EDGE (`trading_system.md` §HZ). The operator places EVERY trade by hand at their broker. Claude NEVER executes trades and never accesses accounts.
 
 ---
 
@@ -41,7 +25,7 @@ Claude's role: run the weekly check and give an unambiguous **BUY / NO BUY** ver
 
 ---
 
-## DATA SOURCE: CRITICAL
+## DATA SOURCE
 
 TradingView MCP: tools named `mcp__tradingview__*`, served by the third-party `tradingview-mcp-jackson` bridge over CDP on port 9222.
 
@@ -116,18 +100,7 @@ Do not duplicate it in this file.
 
 Signal plus the 5 = **BUY**. One missing = **NO BUY**. **There is no WAIT category.**
 
-### Guardrails DELETED on 4-Sep-2026, with the number that killed each
-
-| Deleted | Measurement |
-|:---|:---|
-| **R/R >= 1.5 to the first real ceiling** | it only let through names in clean air, the **-0.167R** subset; the ones it vetoed returned **+0.269R** |
-| **D8 (rejected multi-year high)** | same criterion, inverted. Kept as a context note, not as a veto |
-| **D9 (ceiling on three scales: monthly, weekly, daily)** | half an hour per name in the service of an inverted criterion |
-| **Veto on a stop wider than 1.5x ADR or 8% absolute** | it blocked 80% of the signals; wider stops do better |
-| **D2 (0.5x ADR floor and widening)** | the stop is fixed at 1.5x ADR: nothing to widen |
-| **D4 (anti-chase by pattern)** | it depended on pattern A and on the buy-stop, both deleted |
-| **Volume >= 1.3x the median** | never executable on the candle that fills |
-| **Book of 3 resting orders and 6% aggregate risk (D5)** | cash account, T+1: **one position at a time**. The book was fiction |
+The discarded guardrails and their measurements are in `trading_system.md` §2.4. Do not bring one back without a new backtest.
 
 ---
 
@@ -136,9 +109,7 @@ Signal plus the 5 = **BUY**. One missing = **NO BUY**. **There is no WAIT catego
 1. **At the fill: GTC `STOP` at 1.5x ADR20 below the fill.** That same day.
 2. **At 20 sessions: sell at market, on a fixed date**, written on the calendar on the day of the fill.
 
-**DELETED:** partial of 1/2 on day 3-5 (**cost 0.137R**), stop to breakeven (**0.025R**), 2.5x ADR trailing stop (**0.088R**), time stop at 8-10 sessions. **The first three destroyed 0.250R per trade, more than any entry generates.**
-
-> **Breakeven was the one that hurt most in practice.** On a name with an ADR of 4-5%, a stop at the entry price is inside the noise of a normal day: it takes you out on the first pullback and turns winners into zeros.
+No partial, no breakeven stop, no trailing stop: together they cost 0.250R per trade (`trading_system.md` §2.6). No time stop before session 20 either.
 
 ---
 
