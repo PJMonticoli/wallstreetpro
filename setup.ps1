@@ -45,7 +45,7 @@ param(
 $ErrorActionPreference = 'Continue'
 
 $Root       = $PSScriptRoot
-$McpRepoUrl = 'https://github.com/LewisWJackson/tradingview-mcp-jackson.git'
+$McpRepoUrl = 'https://github.com/PJMonticoli/tradingview-mcp-jackson.git'
 $McpName    = 'tradingview'   # .claude/settings.json allows mcp__tradingview__*, so the name is fixed
 $DefaultMcp = Join-Path $env:USERPROFILE 'tradingview-mcp-jackson'
 $Problems   = New-Object System.Collections.Generic.List[string]

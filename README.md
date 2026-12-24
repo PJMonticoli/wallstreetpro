@@ -32,7 +32,7 @@ The part I would point a reviewer to is the backtest. After several versions of 
 ```
 
 - **Claude Code** is the runtime. `CLAUDE.md` holds the operating instructions, `trading_system.md` the full rules, and `daily_brief.md` the script of the weekly check.
-- **TradingView MCP** ([tradingview-mcp-jackson](https://github.com/LewisWJackson/tradingview-mcp-jackson), third party) lets Claude read quotes, bars and indicator values from the TradingView Desktop app.
+- **TradingView MCP** ([tradingview-mcp-jackson](https://github.com/PJMonticoli/tradingview-mcp-jackson), third party: a copy of the fork by LewisWJackson of the original by tradesdontlie, both no longer available on GitHub) lets Claude read quotes, bars and indicator values from the TradingView Desktop app.
 - **The screener** (`screener.ps1`) queries TradingView's public scanner API and writes about 30 candidates that pass the universe filters: price, liquidity, volatility, uptrend, earnings distance.
 - **The Pine indicator** (`wallstreetpro_v3_unified.pine`) computes ADR20, the EMAs and the distance to EMA50 in one place, so those numbers are never worked out by hand.
 - **The backtest** (`backtest/`) replays the rules bar by bar and reports expectancy in R, alpha against SPY and the cost of each rule.
@@ -48,7 +48,7 @@ The part I would point a reviewer to is the backtest. After several versions of 
 - [Git](https://git-scm.com/download/win).
 - [Python](https://www.python.org/downloads/) 3.10 or later, for the backtest, the macro layer and the red-flag sheet. Tested on 3.13.
 
-The MCP server is not included in this repo. It is someone else's project under its own license, and the setup script clones it from its source. Read its disclaimer before using it: it drives TradingView Desktop through the Chrome DevTools Protocol, and staying within TradingView's terms of use is on you.
+The MCP server is not included in this repo. It is someone else's project under its own license, and the setup script clones it from a copy that keeps the original history and MIT notice, minus an unrelated crypto order script. Read its disclaimer before using it: it drives TradingView Desktop through the Chrome DevTools Protocol, and staying within TradingView's terms of use is on you.
 
 ## Setup
 
@@ -130,7 +130,7 @@ The same pass adds one rule that needs no backtest to justify: every new buy, in
 backtest\.venv\Scripts\python.exe backtest\backtest_wsp.py
 ```
 
-It downloads daily bars for the 468 symbols in `backtest/universe.txt` from Yahoo Finance, simulates the system as written at v4.5 plus 36 variants, prints the results as JSON and writes them to `backtest/results.json`. A full run takes about 7 minutes. Bars are cached in `backtest/.cache`, so a second run is offline. `--help` lists the options.
+It downloads daily bars for the 468 symbols in `backtest/universe.txt` from Yahoo Finance, simulates the system as written at v4.5 plus 36 variants, prints the results as JSON and writes them to `backtest/results.json`. A full run takes about 7 to 10 minutes. Yahoo no longer serves a few of the symbols (8 on 24 December 2026): the script prints a "possibly delisted" error for each, skips them and lists them at the end. Bars are cached in `backtest/.cache`, so a second run is offline. `--help` lists the options.
 
 It ends by checking the baseline against the pass criterion, which is hardcoded:
 
